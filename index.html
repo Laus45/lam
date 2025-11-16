@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LAM — Redesign (Protótipo Tema Oficial)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="images.png" type="image/x-icon">
+  <!-- Inter via Google Fonts: -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- Substitui o src por assets/lam-logo.png (logo oficial em transparente) -->
+        <a href="#" aria-label="LAM Home"><img src="https://www.lam.co.mz/extension/mzbwebin/design/mzbwebin/images/logopd.PNG" alt="LAM logo" class="brand-logo"></a>
+      </div>
+
+      <button id="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu">☰</button>
+
+      <nav id="nav" class="main-nav" aria-label="Menu principal">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#destinos">Destinos</a></li>
+          <li><a href="#voos">Voos</a></li>
+          <li><a href="#contactos">Contactos</a></li>
+        </ul>
+      </nav>
+
+      <div class="primary-actions" aria-hidden="false">
+        <a class="btn btn-primary" href="#book">Reservar</a>
+        <a class="btn btn-outline" href="#checkin">Check-in</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="container main" role="main">
+    <section class="hero">
+      <h1>Redesign Protótipo — LAM (Tema Oficial)</h1>
+      <p>Protótipo académico com foco em usabilidade, pesquisa dinâmica e identidade visual alinhada à LAM.</p>
+    </section>
+
+    <section id="destinos" class="panel" aria-labelledby="destinos-title">
+      <div class="panel-head">
+        <h2 id="destinos-title">Destinos</h2>
+        <div class="controls">
+          <input id="search-dest" type="search" placeholder="Buscar por cidade ou país" aria-label="Buscar destinos">
+          <select id="sort-dest" aria-label="Ordenar destinos">
+            <option value="none">Ordenar</option>
+            <option value="price-asc">Preço ↑</option>
+            <option value="price-desc">Preço ↓</option>
+            <option value="date-asc">Data ↑</option>
+            <option value="date-desc">Data ↓</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="dest-list" class="list" aria-live="polite"></div>
+
+      <form id="dest-form" class="form" aria-label="Adicionar destino">
+        <h3>Adicionar Destino</h3>
+        <div class="row">
+          <label>Nome/Cidade <input id="dest-name" required></label>
+          <label>País <input id="dest-country" required></label>
+        </div>
+        <div class="row">
+          <label>Preço (MT) <input id="dest-price" type="number" min="0" required></label>
+          <label>Data <input id="dest-date" type="date" required></label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Adicionar</button>
+          <button type="button" id="clear-dest" class="btn btn-outline">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="voos" class="panel" aria-labelledby="voos-title">
+      <div class="panel-head">
+        <h2 id="voos-title">Voos (exemplo)</h2>
+        <div class="controls">
+          <input id="search-flights" type="search" placeholder="Buscar por código / destino" aria-label="Buscar voos">
+          <select id="sort-flights" aria-label="Ordenar voos">
+            <option value="none">Ordenar</option>
+            <option value="price-asc">Preço ↑</option>
+            <option value="price-desc">Preço ↓</option>
+            <option value="date-asc">Data ↑</option>
+            <option value="date-desc">Data ↓</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="flight-list" class="list" aria-live="polite"></div>
+
+      <form id="flight-form" class="form" aria-label="Adicionar voo">
+        <h3>Adicionar Voo</h3>
+        <div class="row">
+          <label>Código <input id="flight-code" required></label>
+          <label>Destino <input id="flight-dest" required></label>
+        </div>
+        <div class="row">
+          <label>Preço (MT) <input id="flight-price" type="number" min="0" required></label>
+          <label>Data / Hora <input id="flight-date" type="datetime-local" required></label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Adicionar Voo</button>
+          <button type="button" id="clear-flight" class="btn btn-outline">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="contactos" class="panel" aria-labelledby="contactos-title">
+      <h2 id="contactos-title">Contactos</h2>
+      <p>Call center: <strong>1737</strong> / +258 839 511 737 — Email: <a href="mailto:linhadocliente@lam.co.mz">linhadocliente@lam.co.mz</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <small>Protótipo de redesenho — LAM (para fins académicos).</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
